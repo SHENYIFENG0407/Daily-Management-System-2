@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f3" />
+    <title>오늘의 컨디션 | 하루 리듬을 살펴보세요</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="오늘의 컨디션 홈">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>daywell<span class="brand-dot">.</span></span>
+        </a>
+        <div class="nav-caption">MY SPACE</div>
+        <nav class="side-nav" aria-label="주 메뉴">
+          <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span>오늘의 요약</a>
+          <a class="nav-link" href="#record"><span class="nav-icon">＋</span>하루 기록</a>
+          <a class="nav-link" href="#insights"><span class="nav-icon">⌁</span>나의 흐름</a>
+        </nav>
+        <div class="sidebar-note">
+          <div class="note-icon">✳</div>
+          <strong>작은 기록이<br />나를 이해하는 시작</strong>
+          <p>완벽하게 하는 것보다<br />꾸준히 살펴보는 게 중요해요.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">나</div>
+          <div><strong>나의 공간</strong><small>나만 보는 생활 기록</small></div>
+          <span class="profile-more">···</span>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>daywell<span class="brand-dot">.</span></div>
+          <div class="today-label"><span class="calendar-icon">▦</span><span id="today-date"></span></div>
+          <button class="top-action" id="jump-to-record"><span>＋</span> 오늘 기록하기</button>
+        </header>
+
+        <section class="greeting">
+          <div>
+            <p class="eyebrow">YOUR DAILY CHECK-IN</p>
+            <h1>오늘 하루는 <span>어떤가요?</span></h1>
+            <p class="greeting-sub">생활 리듬을 기록하고, 내 컨디션의 흐름을 살펴봐요.</p>
+          </div>
+          <div class="greeting-art" aria-hidden="true">
+            <div class="sun"></div><div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div><div class="art-ground"></div>
+          </div>
+        </section>
+
+        <section class="dashboard-grid" aria-label="오늘의 컨디션 요약">
+          <article class="card score-card">
+            <div class="card-heading">
+              <div><p class="eyebrow">TODAY'S CONDITION</p><h2>컨디션 예상</h2></div>
+              <span class="live-pill"><i></i>오늘</span>
+            </div>
+            <div class="score-content">
+              <div class="score-ring" id="score-ring" role="img" aria-label="오늘의 컨디션 점수">
+                <svg viewBox="0 0 160 160" aria-hidden="true">
+                  <circle class="ring-track" cx="80" cy="80" r="67"></circle>
+                  <circle class="ring-progress" id="score-progress" cx="80" cy="80" r="67"></circle>
+                </svg>
+                <div class="score-center"><strong id="score-value">--</strong><span>점</span></div>
+              </div>
+              <div class="score-copy">
+                <span class="condition-badge" id="condition-label">기록을 시작해요</span>
+                <h3 id="condition-title">나의 리듬을<br />확인해볼까요?</h3>
+                <p id="condition-description">오늘의 생활 데이터를 입력하면<br />컨디션 흐름을 예상해드려요.</p>
+              </div>
+            </div>
+            <div class="score-foot"><span class="sparkle">✳</span><span id="score-footnote">생활 기록을 입력하면 예상 점수를 확인할 수 있어요.</span></div>
+          </article>
+
+          <article class="card factors-card">
+            <div class="card-heading">
+              <div><p class="eyebrow">DAILY BALANCE</p><h2>오늘의 생활 밸런스</h2></div>
+              <span class="subtle-date">입력 기준</span>
+            </div>
+            <div class="factor-list" id="factor-list">
+              <div class="factor-row"><span class="factor-icon sleep">☾</span><div class="factor-info"><div><strong>수면</strong><span class="factor-value" data-value="sleep">기록 없음</span></div><div class="meter"><i data-meter="sleep"></i></div></div></div>
+              <div class="factor-row"><span class="factor-icon activity">↗</span><div class="factor-info"><div><strong>활동량</strong><span class="factor-value" data-value="activity">기록 없음</span></div><div class="meter"><i data-meter="activity"></i></div></div></div>
+              <div class="factor-row"><span class="factor-icon water">◒</span><div class="factor-info"><div><strong>수분 섭취</strong><span class="factor-value" data-value="water">기록 없음</span></div><div class="meter"><i data-meter="water"></i></div></div></div>
+              <div class="factor-row"><span class="factor-icon stress">〰</span><div class="factor-info"><div><strong>스트레스</strong><span class="factor-value" data-value="stress">기록 없음</span></div><div class="meter"><i data-meter="stress"></i></div></div></div>
+            </div>
+            <p class="factor-hint" id="factor-hint">하루 기록을 남기면 생활 밸런스를 볼 수 있어요.</p>
+          </article>
+        </section>
+
+        <section class="lower-grid">
+          <article class="card insight-card" id="insights">
+            <div class="card-heading">
+              <div><p class="eyebrow">YOUR PATTERN</p><h2>컨디션 흐름</h2></div>
+              <label class="period-select">최근 7일 <span>⌄</span></label>
+            </div>
+            <div class="chart-summary"><strong id="average-score">--</strong><span>7일 평균</span><span class="chart-change" id="chart-change">기록을 모아볼게요</span></div>
+            <div class="chart-wrap">
+              <div class="chart-y-labels" aria-hidden="true"><span>100</span><span>75</span><span>50</span><span>25</span></div>
+              <svg class="trend-chart" id="trend-chart" viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="최근 7일 컨디션 추세 그래프"></svg>
+            </div>
+            <div class="chart-days" id="chart-days"></div>
+          </article>
+          <article class="card tips-card">
+            <div class="card-heading">
+              <div><p class="eyebrow">A GENTLE NUDGE</p><h2>오늘의 작은 제안</h2></div>
+              <span class="tip-sparkle">✳</span>
+            </div>
+            <div class="tip-body">
+              <div class="tip-illustration" aria-hidden="true"><span class="tip-cup">◡</span><span class="tip-steam">〰</span></div>
+              <p class="tip-category" id="tip-category">가볍게 시작해요</p>
+              <h3 id="tip-title">나를 위한 5분,<br />잠깐 쉬어가도 좋아요.</h3>
+              <p id="tip-description">기록을 남기면 오늘의 생활 리듬에 맞춘 작은 제안을 드릴게요.</p>
+            </div>
+            <button class="text-button" id="tip-action">오늘 기록 남기기 <span>→</span></button>
+          </article>
+        </section>
+
+        <section class="card record-card" id="record">
+          <div class="card-heading record-heading">
+            <div><p class="eyebrow">DAILY JOURNAL</p><h2>오늘의 생활 기록</h2><p class="section-description">정확하지 않아도 괜찮아요. 느낀 그대로 편하게 기록해요.</p></div>
+            <span class="private-label"><span>▣</span> 이 기기에만 저장돼요</span>
+          </div>
+          <form id="daily-form">
+            <div class="form-grid">
+              <label class="input-group">
+                <span class="input-label">수면 시간 <small>어젯밤 기준</small></span>
+                <span class="input-with-unit"><input id="sleep" name="sleep" type="number" min="0" max="24" step="0.5" placeholder="예: 7.5" required /><span>시간</span></span>
+                <span class="input-hint">잠든 시간을 대략 입력해 주세요.</span>
+              </label>
+              <label class="input-group">
+                <span class="input-label">활동량 <small>오늘 움직인 시간</small></span>
+                <span class="input-with-unit"><input id="activity" name="activity" type="number" min="0" max="1440" step="5" placeholder="예: 30" required /><span>분</span></span>
+                <span class="input-hint">산책이나 운동 등 움직인 시간이에요.</span>
+              </label>
+              <label class="input-group">
+                <span class="input-label">물 섭취량 <small>오늘 마신 물</small></span>
+                <span class="input-with-unit"><input id="water" name="water" type="number" min="0" max="20" step="0.1" placeholder="예: 1.5" required /><span>리터</span></span>
+                <span class="input-hint">음료가 아닌 물 기준으로 적어주세요.</span>
+              </label>
+              <fieldset class="input-group stress-group">
+                <legend class="input-label">스트레스 정도 <small>오늘의 체감</small></legend>
+                <div class="stress-options" role="group" aria-label="스트레스 정도 선택">
+                  <label><input type="radio" name="stress" value="1" required /><span>여유로움</span></label>
+                  <label><input type="radio" name="stress" value="2" /><span>괜찮음</span></label>
+                  <label><input type="radio" name="stress" value="3" /><span>보통</span></label>
+                  <label><input type="radio" name="stress" value="4" /><span>높음</span></label>
+                  <label><input type="radio" name="stress" value="5" /><span>많이 높음</span></label>
+                </div>
+                <span class="input-hint">정답은 없어요. 지금 느끼는 정도를 골라주세요.</span>
+              </fieldset>
+            </div>
+            <div class="form-bottom">
+              <label class="memo-group" for="memo"><span class="input-label">한 줄 메모 <small>선택 사항</small></span><input id="memo" name="memo" type="text" maxlength="120" placeholder="오늘 기억하고 싶은 순간이나 몸의 느낌을 적어보세요." /></label>
+              <button class="save-button" type="submit"><span>저장하기</span><span>→</span></button>
+            </div>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <footer class="disclaimer">
+          <span class="disclaimer-icon">i</span>
+          <p><strong>참고해 주세요</strong> 이 서비스의 점수와 제안은 입력한 생활 데이터를 바탕으로 한 참고용 추정치이며, 의학적 진단이나 치료를 대신하지 않아요. 몸이 불편하거나 걱정되는 증상이 지속되면 의료 전문가와 상담해 주세요.</p>
+        </footer>
+        <div class="footer-meta"><span>© 2026 daywell</span><span>나의 일상, 나답게 돌보기</span></div>
+      </main>
+    </div>
+  </body>
+</html>
